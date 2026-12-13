@@ -79,24 +79,8 @@ The scripts under `Documentation/APS_*.sql` and `APS_AcademicGroups_*.py` are hi
 
 The checked-in `config.ini` contains only generic connection settings and uses Windows authentication. Set the server, database, schema, and installed ODBC driver to match your environment. Keep real credentials in your own secure configuration; never commit `.env`, passwords, tokens, private keys, live database exports, or `.bak` files. `.gitignore` excludes common local secrets, generated files, caches, exports, and SQL Server backups.
 
-## Troubleshooting
+## Important Security Note
+The supplied SQL script contains demonstration user records and plain-text sample passwords. These are for coursework/demo purposes only. Do not use real passwords or publish real credentials. For a real deployment, store passwords securely using an appropriate password-hashing method and protect database connection credentials.
 
-- **`pyodbc is not installed`** — activate the virtual environment and run `python -m pip install -r requirements.txt`.
-- **ODBC driver not found** — install Microsoft ODBC Driver 18 and ensure the `driver` value in `config.ini` matches its installed name.
-- **Connection or login failure** — confirm the SQL Server service is running, `server` and `database` are correct, and your Windows account has database access.
-- **Empty grids or lookup lists after schema restore** — expected for a schema-only database. Add authorized setup records or connect to a separately provisioned database.
-- **`Seed_Dummy_Data.py` fails on a fresh restore** — it assumes the APS reference data and related records already exist; it does not initialize a blank database.
-
-## Upload this project to your own GitHub account
-
-After extracting the project, review `git status` and confirm no local data, backups, or secrets are present. Create an empty repository on your own GitHub account, then run:
-
-```powershell
-git init -b main
-git add .
-git commit -m "Add school management system"
-git remote add origin https://github.com/<your-account>/<your-repository>.git
-git push -u origin main
-```
-
-Do not upload real database backups or records to a public repository.
+## Author
+Developed as an academic project.
